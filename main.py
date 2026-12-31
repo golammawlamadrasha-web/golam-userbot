@@ -6,6 +6,7 @@ API_ID = int(os.environ['API_ID'])
 API_HASH = os.environ['API_HASH']
 _m = re.findall(r'1[A-Za-z0-9_-]{100,}={0,2}',''.join( os.environ.get('SESSION', '').split())); SESSION = _m[-1] if _m else ''
 print('SESSION len',len(SESSION));SESSION=SESSION+'='*(-(len(SESSION)-1)%4)
+p='/etc/secrets/session.txt';SESSION=open(p).read().strip() if os.path.exists(p) else SESSION;print('SESSION len2',len(SESSION))
 TARGET = os.environ.get('TARGET_CHAT', 'me')
 client = TelegramClient(StringSession(SESSION), API_ID, API_HASH)
 

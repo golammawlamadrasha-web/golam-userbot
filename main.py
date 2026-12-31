@@ -4,7 +4,7 @@ from telethon.sessions import StringSession
 
 API_ID = int(os.environ['API_ID'])
 API_HASH = os.environ['API_HASH']
-SESSION = os.environ.get('SESSION', '')
+_m = re.findall(r'[A-Za-z0-9_-]{100,}', os.environ.get('SESSION', '')); SESSION = _m[-1] if _m else ''
 TARGET = os.environ.get('TARGET_CHAT', 'me')
 client = TelegramClient(StringSession(SESSION), API_ID, API_HASH)
 
@@ -69,5 +69,5 @@ async def clonepost(event):
 if __name__ == '__main__':
     os.makedirs('downloads', exist_ok=True)
     H=type('H',(BaseHTTPRequestHandler,),{'do_GET':lambda s:(s.send_response(200),s.end_headers(),s.wfile.write(b'ok')),'log_message':lambda *a:None}); threading.Thread(target=lambda:HTTPServer(('0.0.0.0',int(os.environ.get('PORT',10000))),H).serve_forever(),daemon=True).start(); client.start()
-    print('Userbot running. Commands: .ping .dl .clone .clonepost')
+    import asyncio; asyncio.get_event_loop().run_until_complete(client.start()); print('Userbot running. Commands: .ping .dl .clone .clonepost')
     client.run_until_disconnected()

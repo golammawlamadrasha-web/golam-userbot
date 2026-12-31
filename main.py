@@ -4,7 +4,7 @@ from telethon.sessions import StringSession
 
 API_ID = int(os.environ['API_ID'])
 API_HASH = os.environ['API_HASH']
-_m = re.findall(r'[A-Za-z0-9_-]{100,}', os.environ.get('SESSION', '')); SESSION = _m[-1] if _m else ''
+_m = re.findall(r'1[A-Za-z0-9_-]{100,}={0,2}', os.environ.get('SESSION', '')); SESSION = _m[-1] if _m else ''
 TARGET = os.environ.get('TARGET_CHAT', 'me')
 client = TelegramClient(StringSession(SESSION), API_ID, API_HASH)
 

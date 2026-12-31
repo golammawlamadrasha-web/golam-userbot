@@ -1,4 +1,4 @@
-import os, re
+import os, re, threading; from http.server import BaseHTTPRequestHandler, HTTPServer
 from telethon import TelegramClient, events
 from telethon.sessions import StringSession
 
@@ -68,6 +68,6 @@ async def clonepost(event):
 
 if __name__ == '__main__':
     os.makedirs('downloads', exist_ok=True)
-    client.start()
+    H=type('H',(BaseHTTPRequestHandler,),{'do_GET':lambda s:(s.send_response(200),s.end_headers(),s.wfile.write(b'ok')),'log_message':lambda *a:None}); threading.Thread(target=lambda:HTTPServer(('0.0.0.0',int(os.environ.get('PORT',10000))),H).serve_forever(),daemon=True).start(); client.start()
     print('Userbot running. Commands: .ping .dl .clone .clonepost')
     client.run_until_disconnected()

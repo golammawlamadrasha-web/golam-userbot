@@ -71,5 +71,5 @@ async def clonepost(event):
 if __name__ == '__main__':
     os.makedirs('downloads', exist_ok=True)
     H=type('H',(BaseHTTPRequestHandler,),{'do_GET':lambda s:(s.send_response(200),s.end_headers(),s.wfile.write(b'ok')),'log_message':lambda *a:None}); threading.Thread(target=lambda:HTTPServer(('0.0.0.0',int(os.environ.get('PORT',10000))),H).serve_forever(),daemon=True).start(); client.start()
-    import asyncio; asyncio.get_event_loop().run_until_complete(client.start()); print('Userbot running. Commands: .ping .dl .clone .clonepost')
+    client.start();print('Userbot running')
     client.run_until_disconnected()
